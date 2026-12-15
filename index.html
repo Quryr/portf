@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020204">
+  <title>IVAN.DEV — Сайты, 3D-интерактив и Telegram Web Apps без шаблонов</title>
+  <meta name="description" content="Прямая разработка сайтов, 3D-презентаций, каталогов с мобильной админкой и Telegram Web App приложений. Бесплатный тестовый прототип за 1–2 дня, запуск от 5 000 ₽.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IVAN.DEV — Сайты и Telegram-витрины уровня DesignCode 5">
+  <meta property="og:description" content="4 живых проекта, настоящие Three.js 3D-сцены, физический бэйдж, Чёрная Планета, CRT-терминал и гравированные 3D-горы.">
+  <meta property="og:image" content="./assets/screen_02_mv_3d.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23020204'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='none' stroke='%23c4b5fd' stroke-width='3'/%3E%3Cpolygon points='32,8 54,20 32,32 10,20' fill='%238b7cff' fill-opacity='0.35'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Subtle 2% architectural cinema film grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <!-- Architectural vertical grid rails + scroll-linked light tracers -->
+  <div class="grid-rails" aria-hidden="true">
+    <div class="rail"></div>
+    <div class="rail rail--trace"><span class="rail-pulse" id="rail-pulse-1"></span></div>
+    <div class="rail rail--center"></div>
+    <div class="rail rail--trace"><span class="rail-pulse" id="rail-pulse-2"></span></div>
+    <div class="rail"></div>
+  </div>
+
+  <!-- Fixed Dual-Tier DesignCode 5 Chrome Header -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="header-main">
+      <div class="container header-inner">
+        <a class="brand" href="#hero">
+          <svg class="brand-cube" viewBox="0 0 28 28" aria-hidden="true">
+            <polygon points="14,2 25,8.5 14,15 3,8.5" fill="#ece8ff"/>
+            <polygon points="3,8.5 14,15 14,26 3,19.5" fill="#6b5ce7"/>
+            <polygon points="25,8.5 25,19.5 14,26 14,15" fill="#9b8cff"/>
+          </svg>
+          <span>IVAN.DEV</span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
+          <a href="#hero" class="is-active">Главная</a>
+          <a href="#rack">CRT-стойка</a>
+          <a href="#projects">Кейсы</a>
+          <a href="#books">Книги 3D</a>
+          <a href="#pass">Бэйдж 3D</a>
+          <a href="#globe">Планета</a>
+          <a href="#terminal">Терминал</a>
+          <a href="#pricing">Цены</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="metal-btn" href="https://vk.ru/rkeago" target="_blank" rel="noopener">ВК</a>
+          <a class="metal-btn metal-btn--accent" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>CHAT TG</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-subnav">
+      <div class="container subnav-inner">
+        <a href="#books">&gt; 3D КНИГИ</a>
+        <a href="#pass">&gt; DIRECT PASS</a>
+        <a href="#globe">&gt; BLACK PLANET</a>
+        <a href="#terminal">&gt; AI COMMAND MODE</a>
+        <a href="#story">&gt; ПОДХОД</a>
+        <a href="#scanner">&gt; СКАНЕР &amp; 3D ГОРЫ</a>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  </header>
+
+  <main>
+    <!-- ================================================================
+         01 · HERO — DOT-MATRIX LIGHT PILLAR + WARP CTA + ROTARY WHEEL
+         ================================================================ -->
+    <section class="hero" id="hero">
+      <canvas class="hero-beam-canvas" id="hero-beam-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span>NEW: БЕСПЛАТНЫЙ ПРОТОТИП ЗА 1–2 ДНЯ</span>
+          </div>
+
+          <h1 class="hero-title">
+            Создаю сайты,<br>
+            <span class="accent-text">которые продают.</span><br>
+            Без нейрослопа.
+          </h1>
+
+          <p class="hero-lead">
+            Интерактивные сайты с 3D-сценами, витрины с мобильной админкой, квизы и Telegram Web App для локального бизнеса — напрямую без наценок студий и абонентской платы.
+          </p>
+
+          <div class="hero-proof">
+            <div class="proof-dots" aria-hidden="true">
+              <span>M</span><span>A</span><span>R</span><span>S</span>
+            </div>
+            <span><strong>4 живых флагмана</strong> уже работают в сети · Челябинск и вся РФ</span>
+          </div>
+
+          <div class="hero-cta-wrap">
+            <a class="starburst-cta" id="hero-cta" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">
+              <canvas class="cta-spark-canvas" id="cta-spark-canvas" aria-hidden="true"></canvas>
+              <span class="starburst-cta__label">ЗАПУСТИТЬ ТЕСТ ЗА 0 ₽</span>
+            </a>
+            <span class="hero-cta-sub">или запуск под ключ от 5&nbsp;000&nbsp;₽ · 0&nbsp;₽/мес абонентка</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="offer-meta">
+            <span class="mono-micro">ПРЯМАЯ РАЗРАБОТКА</span>
+            <span class="offer-strike">от 25 000 ₽ в студиях</span>
+            <strong class="offer-price">от 5 000 ₽ под ключ</strong>
+          </div>
+
+          <div class="wheel-divider"></div>
+
+          <div class="wheel-block">
+            <span class="mono-micro">ЧТО ВХОДИТ В ЗАПУСК</span>
+            <div class="wheel-picker" id="wheel-picker" role="listbox" aria-label="Что входит в запуск">
+              <div class="wheel-ticks" aria-hidden="true">
+                <span></span><span></span><span class="is-major"></span><span></span><span></span>
+              </div>
+              <div class="wheel-track" id="wheel-track"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-typebar">
+        <div class="typebar-frame">
+          <span class="typebar-text" id="typebar-text"></span><span class="typebar-cursor" aria-hidden="true">█</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 · INFINITE MONOCHROME STACK MARQUEE
+         ================================================================ -->
+    <section class="ticker-section" aria-label="Стек и технологии">
+      <div class="ticker-fade ticker-fade--l" aria-hidden="true"></div>
+      <div class="ticker-fade ticker-fade--r" aria-hidden="true"></div>
+      <div class="ticker-track">
+        <div class="ticker-row">
+          <span>THREE.JS WEBGL</span>
+          <span>GLSL SHADERS</span>
+          <span>VERLET PHYSICS</span>
+          <span>HTML5 / CSS3</span>
+          <span>JAVASCRIPT ES2025</span>
+          <span>TELEGRAM WEB APP</span>
+          <span>МОБИЛЬНАЯ АДМИНКА</span>
+          <span>Т-КАССА / СБП</span>
+          <span>AI AGENTS</span>
+          <span>SEO ЯНДЕКС</span>
+          <span>ADAPTIVE 390PX+</span>
+          <span>GITHUB PAGES CDN</span>
+        </div>
+        <div class="ticker-row" aria-hidden="true">
+          <span>THREE.JS WEBGL</span>
+          <span>GLSL SHADERS</span>
+          <span>VERLET PHYSICS</span>
+          <span>HTML5 / CSS3</span>
+          <span>JAVASCRIPT ES2025</span>
+          <span>TELEGRAM WEB APP</span>
+          <span>МОБИЛЬНАЯ АДМИНКА</span>
+          <span>Т-КАССА / СБП</span>
+          <span>AI AGENTS</span>
+          <span>SEO ЯНДЕКС</span>
+          <span>ADAPTIVE 390PX+</span>
+          <span>GITHUB PAGES CDN</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 · EXACT DESIGNCODE 5 6-UNIT CRT TV RACK + BEHIND-GRID WIRES
+         ================================================================ -->
+    <section class="section rack-section" id="rack">
+      <div class="container">
+        <div class="section-intro section-intro--center reveal">
+          <h2>Четыре живых флагмана<br><span class="muted-title">и два цифровых модуля.</span></h2>
+        </div>
+
+        <!-- Centered 1060px CRT TV Rack with Dual-Layer Curved Wire Harness Running Behind TVs -->
+        <div class="logo-rack reveal">
+          <svg class="logo-wire-harness" viewBox="0 0 1060 540" preserveAspectRatio="none" aria-hidden="true">
+            <g class="wire-shadow">
+              <path d="M518,0 C518,140 164,120 164,230 L164,455"/>
+              <path d="M526,0 C526,155 530,155 530,230 L530,455"/>
+              <path d="M542,0 C542,140 896,120 896,230 L896,455"/>
+              <path d="M510,0 C510,200 184,185 184,455"/>
+              <path d="M534,0 C534,210 542,210 542,455"/>
+              <path d="M550,0 C550,200 876,185 876,455"/>
+            </g>
+            <g class="wire-core">
+              <path d="M518,0 C518,140 164,120 164,230 L164,455"/>
+              <path d="M526,0 C526,155 530,155 530,230 L530,455"/>
+              <path d="M542,0 C542,140 896,120 896,230 L896,455"/>
+              <path d="M510,0 C510,200 184,185 184,455"/>
+              <path d="M534,0 C534,210 542,210 542,455"/>
+              <path d="M550,0 C550,200 876,185 876,455"/>
+            </g>
+          </svg>
+
+          <div class="logo-grid">
+            <!-- TV 1: MV Group (Real Studio-Photographed CRT Hardware Chassis) -->
+            <button class="logo-card" type="button" data-open-live="0" aria-label="Открыть живой сайт MV Group">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <span class="crt-mark crt-mark--mv">MV</span>
+                <span class="crt-hover-hint">MV GROUP · 3D КВИЗ ↗</span>
+              </div>
+            </button>
+
+            <!-- TV 2: VIP 74 -->
+            <button class="logo-card" type="button" data-open-live="1" aria-label="Открыть живой сайт Автоподбор VIP 74">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <span class="crt-mark crt-mark--wide">VIP 74</span>
+                <span class="crt-hover-hint">АВТОПОДБОР · X-RAY ↗</span>
+              </div>
+            </button>
+
+            <!-- TV 3: Raspiv Parfum 74 -->
+            <button class="logo-card" type="button" data-open-live="2" aria-label="Открыть живой сайт Raspiv Parfum 74">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <span class="crt-mark crt-mark--mono">RP74.</span>
+                <span class="crt-hover-hint">PARFUM 74 · АДМИНКА ↗</span>
+              </div>
+            </button>
+
+            <!-- TV 4: SharDecor -->
+            <button class="logo-card" type="button" data-open-live="3" aria-label="Открыть живой сайт SharDecor">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <svg class="crt-glyph" viewBox="0 0 64 64" aria-hidden="true">
+                  <polygon points="32,8 56,32 32,56 8,32" fill="none" stroke="#f4f4f6" stroke-width="5"/>
+                  <circle cx="32" cy="32" r="7" fill="#f4f4f6"/>
+                </svg>
+                <span class="crt-hover-hint">SHARDECOR · WEBGL 3D ↗</span>
+              </div>
+            </button>
+
+            <!-- TV 5: Telegram Web App -->
+            <a class="logo-card" href="#terminal" data-prefill="Хочу Telegram Web App с корзиной и меню" aria-label="Рассчитать Telegram Web App">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <svg class="crt-glyph" viewBox="0 0 64 64" aria-hidden="true">
+                  <path d="M54 12 L10 29 L26 35 L33 50 L40 39 L49 46 Z" fill="#f4f4f6"/>
+                </svg>
+                <span class="crt-hover-hint">TELEGRAM WEB APP →</span>
+              </div>
+            </a>
+
+            <!-- TV 6: AI Agent 24/7 -->
+            <a class="logo-card" href="#terminal" data-prefill="Интересует ИИ-менеджер в Telegram и ВК" aria-label="Рассчитать ИИ-менеджера">
+              <img class="crt-photo" src="./assets/crt_mini.jpg" alt="" aria-hidden="true">
+              <div class="logo-crt">
+                <span class="crt-mark crt-mark--mono">AI_24</span>
+                <span class="crt-hover-hint">ИИ-МЕНЕДЖЕР В ТГ/ВК →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 · 4 LIVE AUTO-SCROLLING PROJECTS + IN-SITE LIVE VIEWER
+         ================================================================ -->
+    <section class="section cases-section" id="projects">
+      <div class="container container--1120">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">01 · ЖИВОЕ ПОРТФОЛИО</span>
+          <h2>Реальные сайты. <span class="accent-text">Листаются вживую.</span></h2>
+          <p>Наведите на любую карточку, чтобы остановить скролл, или нажмите — сайт откроется вживую прямо внутри окна с переключением ПК / Телефон.</p>
+        </div>
+
+        <div class="cases-grid reveal">
+          <article class="glass-card spotlight-card case-card" data-open-live="0">
+            <div class="case-head">
+              <span class="mono-micro">01 · КРУПНОФОРМАТ / 3D</span>
+              <span class="live-chip">LIVE SCROLL</span>
+            </div>
+            <button class="case-screen" type="button" data-open-live="0" aria-label="Открыть живой сайт MV Group">
+              <img class="reel-img" src="./assets/reel_mvgroup.jpg" alt="MV Group — живая прокрутка сайта" style="--reel-end: -82.67%; --reel-dur: 24s; --reel-delay: -2s;">
+              <span class="case-hover-pill">Открыть живой сайт ↗</span>
+            </button>
+            <div class="case-body">
+              <h3>MV Group × Школа Плиточника</h3>
+              <p>Интерактивные 3D-разрезы узлов 45°, живая шторка сравнения слэбов 1200×2400 и двойной квиз с автоподстановкой в Telegram.</p>
+              <div class="case-foot">
+                <span class="mono-micro">3D CANVAS · DUAL QUIZ</span>
+                <button class="case-open-btn" type="button" data-open-live="0">Потыкать в окне →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card case-card" data-open-live="1">
+            <div class="case-head">
+              <span class="mono-micro">02 · АВТОПОДБОР / X-RAY</span>
+              <span class="live-chip">LIVE SCROLL</span>
+            </div>
+            <button class="case-screen" type="button" data-open-live="1" aria-label="Открыть живой сайт Автоподбор VIP 74">
+              <img class="reel-img" src="./assets/reel_avto.jpg" alt="Автоподбор VIP 74 — живая прокрутка сайта" style="--reel-end: -85.08%; --reel-dur: 27s; --reel-delay: -7s;">
+              <span class="case-hover-pill">Открыть живой сайт ↗</span>
+            </button>
+            <div class="case-body">
+              <h3>Автоподбор VIP 74</h3>
+              <p>Тёмный авто-премиум с лазерным X-Ray сканером 6 зон проверки кузова, реальным прайсом от 2 500 ₽ и калькулятором подбора.</p>
+              <div class="case-foot">
+                <span class="mono-micro">X-RAY SCANNER · CALC</span>
+                <button class="case-open-btn" type="button" data-open-live="1">Потыкать в окне →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card case-card" data-open-live="2">
+            <div class="case-head">
+              <span class="mono-micro">03 · E-COMMERCE / АДМИНКА</span>
+              <span class="live-chip">LIVE SCROLL</span>
+            </div>
+            <button class="case-screen" type="button" data-open-live="2" aria-label="Открыть живой сайт Raspiv Parfum 74">
+              <img class="reel-img" src="./assets/reel_parfum.jpg" alt="Raspiv Parfum 74 — живая прокрутка каталога" style="--reel-end: -86.06%; --reel-dur: 29s; --reel-delay: -11s;">
+              <span class="case-hover-pill">Открыть живой сайт ↗</span>
+            </button>
+            <div class="case-body">
+              <h3>Raspiv Parfum 74</h3>
+              <p>Бутик оригинального парфюма на распив (3/5/10 мл): фильтры нот, корзина и встроенная мобильная админка по пину 7474.</p>
+              <div class="case-foot">
+                <span class="mono-micro">CATALOG · MOBILE ADMIN</span>
+                <button class="case-open-btn" type="button" data-open-live="2">Потыкать в окне →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card case-card" data-open-live="3">
+            <div class="case-head">
+              <span class="mono-micro">04 · 3D SHOWCASE / ДЕКОР</span>
+              <span class="live-chip">LIVE SCROLL</span>
+            </div>
+            <button class="case-screen" type="button" data-open-live="3" aria-label="Открыть живой сайт SharDecor">
+              <img class="reel-img" src="./assets/reel_shardecor.jpg" alt="SharDecor — живая прокрутка сайта" style="--reel-end: -87.69%; --reel-dur: 31s; --reel-delay: -4s;">
+              <span class="case-hover-pill">Открыть живой сайт ↗</span>
+            </button>
+            <div class="case-body">
+              <h3>SharDecor Studio</h3>
+              <p>Атмосферная презентация студии свадебного декора и фотозон в Челябинске с 3D-скульптурой, галереей объектов и калькулятором.</p>
+              <div class="case-foot">
+                <span class="mono-micro">WEBGL 3D · GALLERY</span>
+                <button class="case-open-btn" type="button" data-open-live="3">Потыкать в окне →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 · 3 SPECKLED DOT-MATRIX CAPABILITY CARDS (1060px CENTERED)
+         ================================================================ -->
+    <section class="section cap-section" id="capabilities">
+      <div class="container container--1060">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">02 · ИНЖЕНЕРНЫЙ СТЕК</span>
+          <h2>Технологии, которые выделяют<br><span class="muted-title">ваш бизнес среди шаблонов.</span></h2>
+        </div>
+
+        <div class="cap-grid reveal">
+          <article class="glass-card spotlight-card cap-card">
+            <div class="cap-card__top">
+              <span class="mono-micro">01</span>
+              <span class="cap-badge">NEW</span>
+            </div>
+            <div class="cap-canvas-wrap">
+              <canvas class="dot-icon-canvas" data-dot-icon="terminal" width="120" height="120"></canvas>
+            </div>
+            <h3>Витрина + админка с телефона</h3>
+            <p>Добавляете товары, меняете цены и скрываете закончившиеся позиции за 30 секунд со смартфона — без абонентки разработчику.</p>
+            <div class="cap-meta"><span>Пин-вход / база</span><span>·</span><span>0 ₽/мес обслуживания</span></div>
+          </article>
+
+          <article class="glass-card spotlight-card cap-card">
+            <div class="cap-card__top">
+              <span class="mono-micro">02</span>
+              <span class="cap-badge">WEBGL</span>
+            </div>
+            <div class="cap-canvas-wrap">
+              <canvas class="dot-icon-canvas" data-dot-icon="cube" width="120" height="120"></canvas>
+            </div>
+            <h3>3D-сцены, X-Ray и квизы</h3>
+            <p>Показываем ваш продукт руками клиента: разрезы, сканеры, шторки «до/после» и расчёт цены с отправкой лида в Telegram.</p>
+            <div class="cap-meta"><span>Three.js / Canvas</span><span>·</span><span>60–120 FPS</span></div>
+          </article>
+
+          <article class="glass-card spotlight-card cap-card">
+            <div class="cap-card__top">
+              <span class="mono-micro">03</span>
+              <span class="cap-badge">PRO</span>
+            </div>
+            <div class="cap-canvas-wrap">
+              <canvas class="dot-icon-canvas" data-dot-icon="burst" width="120" height="120"></canvas>
+            </div>
+            <h3>Telegram Web App и ИИ-боты</h3>
+            <p>Полноценное приложение прямо внутри Telegram с корзиной, записью, уведомлениями и ИИ-менеджером для обработки заявок.</p>
+            <div class="cap-meta"><span>Bot API + WebApp</span><span>·</span><span>Запуск за 2–4 дня</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 · FULL-BLEED THREE.JS 3D HARDCOVER SKILL BOOKS + 1040px RAIL
+         ================================================================ -->
+    <section class="section books-section" id="books">
+      <div class="container container--1060">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">03 · THREE.JS 3D ARCHITECTURE</span>
+          <h2>Архитектура за проектами.<br><span class="muted-title">Нажмите на книгу или этап ниже.</span></h2>
+        </div>
+      </div>
+
+      <!-- Full-bleed 1440px WebGL 3D Hardcover Books Stage -->
+      <div class="books-webgl-stage" id="books-webgl-stage">
+        <canvas class="books-3d-canvas" id="books-3d-canvas" aria-label="Интерактивные 3D-книги архитектуры разработки"></canvas>
+      </div>
+
+      <!-- Centered 1040px 3-Step Horizontal Rail -->
+      <div class="container container--1040">
+        <div class="books-tabs reveal" id="books-tabs" role="tablist">
+          <button class="book-tab" type="button" role="tab" aria-selected="false" data-book-tab="0">
+            <span class="mono-micro">SKILL 01 · TECHNICAL WIREFRAME</span>
+            <strong>01 Собираем живой прототип</strong>
+            <p>Берём реальные фото, прайс и оффер вашей компании и за 1–2 дня выкатываем рабочую ссылку до оплаты.</p>
+          </button>
+          <button class="book-tab is-active" type="button" role="tab" aria-selected="true" data-book-tab="1">
+            <span class="mono-micro">SKILL 02 · CINEMATIC 3D MOTION</span>
+            <strong>02 Добавляем 3D и физику</strong>
+            <p>Внедряем Three.js сцены, квиз-калькулятор, X-Ray сканер и плавные переходы на 60–120 FPS.</p>
+          </button>
+          <button class="book-tab" type="button" role="tab" aria-selected="false" data-book-tab="2">
+            <span class="mono-micro">SKILL 03 · DIRECT ADMIN &amp; TG</span>
+            <strong>03 Передаём без абонентки</strong>
+            <p>Подключаем домен, мобильную админку и лиды в Telegram. Сайт на 100% ваш — 0 ₽/мес разработчику.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         07 · FULL-STAGE CENTERED 3D HANGING LANYARD + DIRECT PASS GRID
+              (EXACT DESIGNCODE 5 .badge-section.is-heading-below LAYOUT!)
+         ================================================================ -->
+    <section class="section pass-section" id="pass">
+      <div class="badge-stage" id="lanyard-stage" aria-label="Интерактивный 3D-бэйдж на шнурке — захватите и потяните мышкой">
+        <!-- Drifting Silver Topographic Contour Lines Canvas -->
+        <canvas class="topo-canvas" id="topo-canvas" aria-hidden="true"></canvas>
+
+        <!-- Dual V-Angled Woven Fabric Lanyard Straps + Machined Titanium Clasp Canvas -->
+        <canvas class="lanyard-canvas" id="lanyard-canvas" aria-hidden="true"></canvas>
+
+        <div class="badge-stage-hud">
+          <span class="mono-micro">DIRECT PASS · DUAL-CORD PHYSICS</span>
+          <button class="metal-btn" id="fling-badge-btn" type="button">Встряхнуть бэйдж</button>
+        </div>
+
+        <!-- Centered 5-Layer Die-Cut Frosted Vinyl Conference Pass (Exact DesignCode 5 Anatomy!) -->
+        <div class="id-card-anchor" id="id-card-anchor">
+          <div class="badge-holder" id="id-card">
+            <!-- 5-Stop Brushed Steel Barrel + U-Hook Clasp -->
+            <div class="badge-clip" aria-hidden="true">
+              <div class="badge-barrel"></div>
+              <div class="badge-hook"></div>
+            </div>
+
+            <!-- True Die-Cut Punch Slot Frosted Clear-Vinyl Pouch (348x516) -->
+            <div class="badge-pouch">
+              <canvas class="badge-face" id="badge-face-canvas" width="696" height="1032" aria-label="IVAN.DEV PRO ACCESS PASS #00001"></canvas>
+              <div class="badge-vinyl-glaze" aria-hidden="true"></div>
+              <div class="badge-weld" aria-hidden="true"></div>
+              <div class="badge-vinyl-sheen" id="id-card-foil" aria-hidden="true"></div>
+              <div class="badge-slotlip" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heading BELOW the Centered Lanyard Stage (DesignCode 5 Signature Rhythm) -->
+      <div class="container container--1060 pass-below">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">04 · DIRECT ACCESS PASS</span>
+          <h2>Потяните бэйдж мышкой.<br><span class="muted-title">Так же свободно управляете сайтом.</span></h2>
+          <p>Никаких менеджеров, студийных наценок и ежемесячной абонентки. Вы проверяете живой прототип до оплаты, а после запуска сами меняете цены и товары с телефона за 30 секунд.</p>
+        </div>
+
+        <div class="pass-offers-grid reveal">
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">01 · PROTOTYPE</span>
+            <strong>Тестовая живая ссылка</strong>
+            <p>Рабочий концепт под ваш бизнес на ПК и телефоне ещё до любой оплаты.</p>
+            <div class="offer-tile__foot"><span>Стоимость</span><b>0 ₽ до старта</b></div>
+          </div>
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">02 · MOBILE ADMIN</span>
+            <strong>Управление со смартфона</strong>
+            <p>Редактируете цены, фото и наличие товаров сами за 30 секунд без кода.</p>
+            <div class="offer-tile__foot"><span>Абонентка</span><b>0 ₽ / мес</b></div>
+          </div>
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">03 · RESPONSIVE</span>
+            <strong>Адаптив 390px+</strong>
+            <p>Проверка каждого блока под iPhone и Android: ноль сдвигов и скроллбаров.</p>
+            <div class="offer-tile__foot"><span>Устройства</span><b>iOS &amp; Android</b></div>
+          </div>
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">04 · LEADS</span>
+            <strong>Заявки прямо в Telegram</strong>
+            <p>Формы и квизы сразу собирают готовое сообщение с параметрами клиента.</p>
+            <div class="offer-tile__foot"><span>Канал</span><b>TG / ВК / Bot</b></div>
+          </div>
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">05 · SEO READY</span>
+            <strong>Подготовка под Яндекс</strong>
+            <p>Мета-теги, OpenGraph-превью, быстрая загрузка и чистая семантика.</p>
+            <div class="offer-tile__foot"><span>Индекс</span><b>Яндекс + Google</b></div>
+          </div>
+          <div class="glass-card spotlight-card offer-tile">
+            <span class="mono-micro">06 · WARRANTY</span>
+            <strong>Техническая гарантия</strong>
+            <p>Если после запуска найдётся баг или сбой — исправляю бесплатно.</p>
+            <div class="offer-tile__foot"><span>Поддержка</span><b>Багфиксы 0 ₽</b></div>
+          </div>
+        </div>
+
+        <div class="pass-total-strip reveal">
+          <div>
+            <span class="mono-micro">ИТОГОВАЯ АБОНЕНТСКАЯ ПЛАТА РАЗРАБОТЧИКУ</span>
+            <p>Платите один раз за запуск — сайт полностью ваш без скрытых ежемесячных платежей.</p>
+          </div>
+          <strong class="pass-total-val">0 ₽ / МЕС</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         08 · FULL-BLEED THREE.JS 3D BLACK PLANET (EXACT /customers LAYOUT!)
+         ================================================================ -->
+    <section class="globe-full-section" id="globe">
+      <div class="globe-stage-full" id="globe-stage" aria-label="Интерактивная 3D Чёрная Планета — зажмите и вращайте мышкой">
+        <canvas class="globe-3d-canvas" id="globe-3d-canvas"></canvas>
+        <div class="globe-veil" aria-hidden="true"></div>
+
+        <!-- Bottom-Left Giant Low-Opacity Watermark City Name -->
+        <div class="globe-watermark" id="globe-watermark" aria-hidden="true">ЧЕЛЯБИНСК</div>
+
+        <div class="container globe-overlay">
+          <!-- Top-Left Editorial Copy (440px) -->
+          <div class="globe-editorial">
+            <span class="mono-micro">05 · BLACK PLANET · THREE.JS WEBGL</span>
+            <h2>Челябинск и вся Россия.<br><span class="muted-title">Запуск без границ.</span></h2>
+            <p>Зажмите и вращайте планету в 3D. Собираю и запускаю сайты для локального бизнеса по всей стране — чистый код на быстрых CDN без конструкторов.</p>
+            <span class="globe-coords" id="globe-active-city">Челябинск HQ · 55.16°N 61.43°E</span>
+          </div>
+
+          <!-- Right Floating Frosted-Glass 8-City Interactive Selector Card -->
+          <aside class="globe-glass-card" aria-label="Выбор города на 3D-глобусе">
+            <div class="globe-glass-card__head">
+              <span class="mono-micro">РЕГИОНЫ ЗАПУСКА · РФ</span>
+              <span class="live-chip">LIVE 3D</span>
+            </div>
+
+            <div class="city-list" id="city-pills">
+              <button class="city-item is-active" type="button" data-city="0"><span>Челябинск HQ</span><small>55.16°N 61.43°E</small></button>
+              <button class="city-item" type="button" data-city="1"><span>Москва</span><small>55.75°N 37.62°E</small></button>
+              <button class="city-item" type="button" data-city="2"><span>Екатеринбург</span><small>56.84°N 60.60°E</small></button>
+              <button class="city-item" type="button" data-city="3"><span>Санкт-Петербург</span><small>59.93°N 30.36°E</small></button>
+              <button class="city-item" type="button" data-city="4"><span>Казань</span><small>55.79°N 49.12°E</small></button>
+              <button class="city-item" type="button" data-city="5"><span>Тюмень</span><small>57.15°N 65.53°E</small></button>
+              <button class="city-item" type="button" data-city="6"><span>Новосибирск</span><small>55.00°N 82.93°E</small></button>
+              <button class="city-item" type="button" data-city="7"><span>Сочи</span><small>43.58°N 39.72°E</small></button>
+            </div>
+
+            <div class="globe-glass-card__foot">
+              <span>Удалённо · связь @Tru5tNoBody</span>
+              <b>Багфиксы 0 ₽</b>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         09 · CENTERED 1040px HARDWARE BRUSHED-METAL CRT TERMINAL
+         ================================================================ -->
+    <section class="section terminal-section" id="terminal">
+      <div class="container container--1040">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">06 · AI COMMAND MODE</span>
+          <h2>Проверьте расчёт <span class="accent-text">прямо в терминале.</span></h2>
+          <p>Выберите пресет или опишите задачу — консоль соберёт стек, бюджет и готовую ссылку для отправки в Telegram.</p>
+        </div>
+
+        <!-- REAL Studio-Photographed Sony PVM / Braun Broadcast CRT Terminal Chassis -->
+        <div class="hw-photo-console reveal" id="hw-console">
+          <div class="hw-photo-stage">
+            <img class="hw-photo-img" src="./assets/crt_terminal.jpg" alt="" aria-hidden="true">
+
+            <!-- Interactive Cobalt-Indigo Phosphor CRT Screen Seated Exactly Inside Photographed Glass Tube -->
+            <div class="crt-screen crt-screen--mapped" id="crt-screen">
+              <div class="crt-scanlines" aria-hidden="true"></div>
+              <div class="crt-glass-sheen" aria-hidden="true"></div>
+
+              <div class="crt-content">
+                <div class="crt-header-row">
+                  <span>• ASK ANYTHING</span>
+                  <span id="crt-status">READY</span>
+                </div>
+
+                <div class="crt-pixel-title" aria-hidden="true">IVAN DEV 5</div>
+
+                <div class="crt-presets" id="crt-presets">
+                  <button type="button" data-cmd="Нужен сайт-каталог с админкой с телефона">сайт-каталог</button>
+                  <button type="button" data-cmd="Хочу Telegram Web App с корзиной и меню">telegram web app</button>
+                  <button type="button" data-cmd="Нужен сайт-квиз с 3D-блоком и калькулятором">3d-квиз + расчёт</button>
+                  <button type="button" data-cmd="Интересует ИИ-менеджер в Telegram и ВК">ии-менеджер</button>
+                </div>
+
+                <div class="crt-log" id="crt-log" aria-live="polite">
+                  <div class="crt-line crt-line--sys">AI: IVAN.DEV Terminal online. Выберите пресет выше или опишите задачу (TAB — автоподсказка).</div>
+                </div>
+
+                <form class="crt-form" id="crt-form">
+                  <label class="sr-only" for="crt-input">Опишите вашу задачу</label>
+                  <span class="crt-prompt-sym">&gt;</span>
+                  <input id="crt-input" type="text" placeholder="Что нужно запустить? (TAB — пример)" autocomplete="off">
+                  <button class="crt-send" type="submit">SEND ↵</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Interactive Hitboxes Mapped Precisely Over Real Photographed Knurled Aluminum Dials -->
+            <button class="photo-dial photo-dial--focus" id="dial-focus" type="button" title="Изменить чёткость и сканлайны CRT">
+              <span class="photo-dial__ring" id="knob-focus"></span>
+              <span class="photo-dial__tag">FOCUS</span>
+            </button>
+            <button class="photo-dial photo-dial--signal" id="dial-signal" type="button" title="Изменить яркость свечения CRT">
+              <span class="photo-dial__ring" id="knob-signal"></span>
+              <span class="photo-dial__tag">SIGNAL</span>
+            </button>
+          </div>
+
+          <div class="hw-footer-bar hw-footer-bar--deck">
+            <span class="mono-micro">ГОТОВЫЙ БРИФ УЛЕТАЕТ СРАЗУ В @Tru5tNoBody</span>
+            <div class="hw-footer-actions">
+              <button class="metal-btn" id="crt-copy-btn" type="button">СКОПИРОВАТЬ БРИФ</button>
+              <a class="white-cta" id="crt-tg-link" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">ОТПРАВИТЬ В TG ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="term-pillars reveal">
+          <div class="term-pillar">
+            <span class="mono-micro">01</span>
+            <strong>Напрямую у разработчика</strong>
+            <p>Без испорченного телефона, аккаунт-менеджеров и студийной наценки х4.</p>
+          </div>
+          <div class="term-pillar">
+            <span class="mono-micro">02</span>
+            <strong>Живой тест до оплаты</strong>
+            <p>Вы оцениваете реальный сайт на своём телефоне и только потом принимаете решение.</p>
+          </div>
+          <div class="term-pillar">
+            <span class="mono-micro">03</span>
+            <strong>Сборка со вкусом</strong>
+            <p>Тёмная архитектура, настоящие Three.js сцены и чистый код вместо «нейрослопа».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         10 · PURE-OBSIDIAN 1060px PRICING WITH FORMAT SWITCHER
+         ================================================================ -->
+    <section class="section pricing-section" id="pricing">
+      <div class="container container--1060">
+        <div class="section-intro section-intro--center reveal">
+          <span class="mono-micro">07 · ПРОЗРАЧНЫЕ УСЛОВИЯ</span>
+          <h2>Платите один раз.<br><span class="muted-title">Без скрытой абонентки.</span></h2>
+
+          <div class="plan-switch" id="plan-switch" role="group" aria-label="Формат разработки">
+            <button class="plan-switch__btn is-active" type="button" data-plan-mode="web">САЙТ / ВИТРИНА</button>
+            <button class="plan-switch__btn" type="button" data-plan-mode="twa">TELEGRAM WEB APP</button>
+            <span class="plan-switch__badge">0 ₽ АБОНЕНТКА</span>
+          </div>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <article class="glass-card spotlight-card price-card">
+            <span class="mono-micro">ТЕСТОВЫЙ СТАРТ</span>
+            <div class="price-val">0 ₽</div>
+            <p id="p-desc-0">Соберу живой прототип первого экрана или тестовый каталог под ваш бизнес, чтобы вы оценили уровень до оплаты.</p>
+            <ul id="p-list-0">
+              <li>Реальная рабочая ссылка с ПК и телефона</li>
+              <li>Адаптация под вашу нишу и прайс</li>
+              <li>Никаких обязательств к покупке</li>
+            </ul>
+            <a class="metal-btn price-cta" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">Запросить тест в TG ↗</a>
+          </article>
+
+          <article class="glass-card spotlight-card price-card price-card--featured">
+            <div class="price-spotlight" aria-hidden="true"></div>
+            <span class="mono-micro">БАЗОВЫЙ ЗАПУСК · ПОПУЛЯРНЫЙ</span>
+            <div class="price-row">
+              <span class="price-strike">25 000 ₽</span>
+              <div class="price-val">от 5 000 ₽</div>
+            </div>
+            <p id="p-desc-1">Готовый сайт-витрина, квиз или каталог с удобной админкой с телефона и заявками прямо в Telegram / ВК.</p>
+            <ul id="p-list-1">
+              <li>Уникальный дизайн без конструкторов</li>
+              <li>Админка с телефона (0 ₽/мес обслуживания)</li>
+              <li>Базовая SEO-подготовка под Яндекс</li>
+              <li>Срок запуска — от 2 до 4 дней</li>
+            </ul>
+            <a class="white-cta price-cta" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">НАПИСАТЬ @Tru5tNoBody ↗</a>
+          </article>
+
+          <article class="glass-card spotlight-card price-card">
+            <span class="mono-micro">СИСТЕМА PRO</span>
+            <div class="price-val">от 15 000 ₽</div>
+            <p id="p-desc-2">Флагманский сайт с 3D-интерактивом + серверная база + онлайн-оплата (Т-Касса / СБП / Долями) + ИИ-менеджер 24/7.</p>
+            <ul id="p-list-2">
+              <li>Кастомный Three.js / X-Ray / Physics интерактив</li>
+              <li>Интеграция эквайринга и 54-ФЗ</li>
+              <li>ИИ-консультант в Telegram и ВК</li>
+              <li>Приоритетные доработки и поддержка</li>
+            </ul>
+            <a class="metal-btn price-cta" href="#terminal" data-prefill="Интересует флагманский проект Система PRO">Рассчитать PRO →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         11 · DEVELOPER MANIFESTO + HALFTONE EMBLEM + SIGNATURE + SIGNALS
+         ================================================================ -->
+    <section class="section founder-section" id="story">
+      <div class="container container--1060">
+        <div class="section-intro reveal">
+          <span class="mono-micro">08 · ПОДХОД РАЗРАБОТЧИКА</span>
+          <h2>Иван Владимирович — <span class="muted-title">собираю сайты, за которые не стыдно.</span></h2>
+        </div>
+
+        <div class="founder-grid">
+          <div class="founder-left reveal">
+            <div class="dot-portrait-frame">
+              <canvas id="dot-portrait-canvas" width="320" height="320"></canvas>
+              <span class="dot-portrait-tag">IVAN.DEV // CHELYABINSK</span>
+            </div>
+
+            <div class="role-pills">
+              <span>WEB DEVELOPER</span>
+              <span>THREE.JS 3D</span>
+              <span>TELEGRAM APPS</span>
+            </div>
+
+            <div class="vibe-block">
+              <span class="mono-micro">СОБРАНО ВЖИВУЮ</span>
+              <div class="vibe-mini-grid">
+                <button type="button" data-open-live="0">MV GROUP ↗</button>
+                <button type="button" data-open-live="1">VIP 74 ↗</button>
+                <button type="button" data-open-live="2">PARFUM 74 ↗</button>
+                <button type="button" data-open-live="3">SHARDECOR ↗</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="founder-right reveal">
+            <p class="founder-intro">
+              Локальному бизнесу не нужен сайт за 150 000 ₽ на полгода разработки и не нужен кривой шаблон на конструкторе с абоненткой. Я делаю быстрые, дорогие визуально сайты напрямую — чтобы вы могли показать ссылку клиенту и сразу закрыть продажу.
+            </p>
+
+            <div class="manifesto-list">
+              <div class="manifesto-row">
+                <span class="mono-micro">01</span>
+                <p><strong>Сначала результат, потом оплата.</strong> За 1–2 дня собираю живой прототип под ваш бизнес — вы тестируете его с телефона и решаете сами.</p>
+              </div>
+              <div class="manifesto-row">
+                <span class="mono-micro">02</span>
+                <p><strong>Ноль шаблонного «нейрослопа».</strong> Продуманная тёмная или светлая палитра, реальные Three.js сцены, живые расчёты и реальные фото компании.</p>
+              </div>
+              <div class="manifesto-row">
+                <span class="mono-micro">03</span>
+                <p><strong>Полная автономность.</strong> Встроенная мобильная админка и заявки напрямую в Telegram — вы не зависите от подрядчиков каждый месяц.</p>
+              </div>
+            </div>
+
+            <div class="signature-block">
+              <svg class="signature-svg" viewBox="0 0 220 62" aria-label="Подпись Ivan V.">
+                <path d="M14,48 C22,26 30,10 34,12 C37,14 26,44 33,45 C40,46 46,28 52,29 C57,30 53,43 60,43 C66,43 72,28 79,29 C84,30 81,43 88,43 C95,43 102,28 109,30 C115,32 112,43 121,42 C132,41 142,14 148,14 C153,14 150,45 159,45 C168,45 182,19 194,16 M18,54 C74,49 144,48 206,50"
+                      fill="none" stroke="#eceae4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="mono-micro">ИВАН ВЛАДИМИРОВИЧ · РАЗРАБОТЧИК IVAN.DEV</span>
+            </div>
+
+            <div class="signals-block">
+              <span class="mono-micro">SIGNALS · ФАКТЫ БЕЗ ВЫДУМОК</span>
+              <div class="signals-grid">
+                <div class="signal-tile"><strong>4</strong><span>Живых флагмана в сети</span></div>
+                <div class="signal-tile"><strong>0 ₽</strong><span>Тестовый прототип</span></div>
+                <div class="signal-tile"><strong>1–2 дн</strong><span>Первая живая ссылка</span></div>
+                <div class="signal-tile"><strong>0 ₽/мес</strong><span>Абонентка разработчику</span></div>
+                <div class="signal-tile"><strong>60–120</strong><span>FPS Three.js и анимаций</span></div>
+                <div class="signal-tile"><strong>390px+</strong><span>Проверка на мобильных</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       12 · FOOTER = CENTERED 1160px HARDWARE SCANNER + FULL-BLEED
+            ENGRAVED THREE.JS 3D WIREFRAME ALPINE MOUNTAINS & PINE TREES!
+       ================================================================ -->
+  <footer class="site-footer" id="scanner">
+    <div class="container container--1160 scanner-wrap">
+      <!-- REAL Studio-Photographed Titanium Oscilloscope Scanner Console -->
+      <div class="scanner-photo-console reveal" id="scanner-console">
+        <div class="scanner-photo-stage">
+          <img class="hw-photo-img" src="./assets/crt_scanner.jpg" alt="" aria-hidden="true">
+
+          <div class="scanner-screen scanner-screen--mapped" id="scanner-screen">
+            <div class="scanner-dotgrid" aria-hidden="true"></div>
+            <div class="scanner-beam" aria-hidden="true"></div>
+
+            <!-- MODE 1: QUICK BRIEF -->
+            <div class="scan-pane is-active" data-scan-pane="brief">
+              <div class="scan-topmeta">
+                <span>DIRECT SIGNAL</span>
+                <span>SECTOR-74 · ONLINE</span>
+              </div>
+              <span class="mono-micro scan-kicker">БЫСТРЫЙ ЗАПРОС ТЕСТА</span>
+              <h3>Живой прототип под ваш бизнес</h3>
+              <p>Напишите нишу или ссылку на ВК — соберу бесплатный тест и пришлю в Telegram.</p>
+              <form class="scan-form" id="scan-brief-form">
+                <label class="sr-only" for="scan-niche-input">Ниша или ссылка на ВК</label>
+                <input id="scan-niche-input" type="text" placeholder="Ниша или vk.ru/..." autocomplete="off">
+                <button class="white-cta scan-submit" type="submit">В TG ↗</button>
+              </form>
+              <div class="scan-footmeta">
+                <span>@Tru5tNoBody</span>
+                <span>1–2 ДНЯ · 0 ₽</span>
+              </div>
+            </div>
+
+            <!-- MODE 2: LAUNCH TIMELINE -->
+            <div class="scan-pane" data-scan-pane="timeline">
+              <div class="scan-topmeta">
+                <span>LAUNCH SCHEDULE</span>
+                <span>4-STEP PIPELINE</span>
+              </div>
+              <div class="scan-timeline">
+                <div class="st-item"><b>ДЕНЬ 1</b><span>Изучаю ВК / прайс и собираю живой прототип.</span></div>
+                <div class="st-item"><b>ДЕНЬ 2</b><span>Смотрите ссылку на телефоне и ПК, вносим правки.</span></div>
+                <div class="st-item"><b>ДЕНЬ 3</b><span>Настраиваю мобильную админку и лиды в TG.</span></div>
+                <div class="st-item"><b>ДЕНЬ 4</b><span>Запуск на домене без абонентки (0 ₽/мес).</span></div>
+              </div>
+            </div>
+
+            <!-- MODE 3: PRICING MATRIX -->
+            <div class="scan-pane" data-scan-pane="pricing">
+              <div class="scan-topmeta">
+                <span>TRANSPARENT MATRIX</span>
+                <span>RUB · NO SUBSCRIPTION</span>
+              </div>
+              <div class="scan-price-list">
+                <div class="sp-row"><strong>Тестовый старт</strong><span>Живой прототип до оплаты</span><b>0 ₽</b></div>
+                <div class="sp-row"><strong>Базовый запуск</strong><span>Сайт-витрина / квиз / TG Web App</span><b>от 5 000 ₽</b></div>
+                <div class="sp-row"><strong>Система PRO</strong><span>Three.js 3D + эквайринг + ИИ-бот</span><b>от 15 000 ₽</b></div>
+                <div class="sp-row"><strong>Абонентка</strong><span>Обновление цен через админку</span><b>0 ₽ / мес</b></div>
+              </div>
+            </div>
+
+            <!-- MODE 4: PLAYABLE PIXEL DEFENSE MK-II ARCADE -->
+            <div class="scan-pane scan-pane--game" data-scan-pane="play">
+              <div class="scan-topmeta">
+                <span>PIXEL DEFENSE MK-II · HI <b id="game-hi">0000</b></span>
+                <span>SCR <b id="game-score">0000</b> · W<b id="game-wave">01</b> · ♥<b id="game-lives">3</b></span>
+              </div>
+              <div class="game-canvas-box">
+                <canvas id="pixel-defense-canvas" width="600" height="232" aria-label="Аркадная игра Pixel Defense MK-II"></canvas>
+              </div>
+              <div class="game-controls">
+                <div class="game-btns">
+                  <button class="game-key" id="game-left" type="button" aria-label="Влево">◀</button>
+                  <button class="game-key game-key--fire" id="game-fire" type="button" aria-label="Огонь">FIRE</button>
+                  <button class="game-key" id="game-right" type="button" aria-label="Вправо">▶</button>
+                </div>
+                <span class="mono-micro game-hud-msg" id="game-status">A/D ИЛИ МЫШЬ · ПРОБЕЛ ОГОНЬ</span>
+                <div class="game-btns">
+                  <button class="game-key" id="game-sfx" type="button" aria-pressed="false" title="Включить или выключить 8-бит звук">SFX OFF</button>
+                  <button class="game-key" id="game-restart" type="button">NEW</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hitbox Over Real Photographed Titanium FOCUS DIAL -->
+          <button class="photo-dial photo-dial--scanner" id="scanner-dial" type="button" title="Изменить контраст сканера">
+            <span class="photo-dial__ring" id="scanner-dial-knob"></span>
+            <span class="photo-dial__tag">FOCUS</span>
+          </button>
+
+          <!-- 4 Machined Recessed Hardware Keycaps w/ Physical LED Slits Seated Inside Photographed Titanium Pocket -->
+          <div class="scanner-modes scanner-modes--mapped" role="tablist" aria-label="Режимы сканера">
+            <button class="scan-mode-btn is-active" type="button" role="tab" aria-selected="true" data-scan-mode="brief">
+              <span class="keycap-idx">01</span><span class="keycap-lbl">БРИФ</span><span class="keycap-led" aria-hidden="true"></span>
+            </button>
+            <button class="scan-mode-btn" type="button" role="tab" aria-selected="false" data-scan-mode="timeline">
+              <span class="keycap-idx">02</span><span class="keycap-lbl">ЭТАПЫ</span><span class="keycap-led" aria-hidden="true"></span>
+            </button>
+            <button class="scan-mode-btn" type="button" role="tab" aria-selected="false" data-scan-mode="pricing">
+              <span class="keycap-idx">03</span><span class="keycap-lbl">ЦЕНЫ</span><span class="keycap-led" aria-hidden="true"></span>
+            </button>
+            <button class="scan-mode-btn" type="button" role="tab" aria-selected="false" data-scan-mode="play">
+              <span class="keycap-idx">04</span><span class="keycap-lbl">ИГРА</span><span class="keycap-led" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scanner-bottom-link">
+          <a href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">ТЕСТ 0&nbsp;₽ ИЛИ ЗАПУСК ОТ 5&nbsp;000&nbsp;₽&nbsp;↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXACT DESIGNCODE 5 .footer-engraved: SITEMAP OVER REAL THREE.JS ENGRAVED 3D MOUNTAINS + PINE TREES! -->
+    <div class="footer-engraved" id="footer-engraved">
+      <div class="container footer-sitemap">
+        <div class="footer-brand-col">
+          <a class="brand" href="#hero">
+            <svg class="brand-cube" viewBox="0 0 28 28" aria-hidden="true">
+              <polygon points="14,2 25,8.5 14,15 3,8.5" fill="#ece8ff"/>
+              <polygon points="3,8.5 14,15 14,26 3,19.5" fill="#6b5ce7"/>
+              <polygon points="25,8.5 25,19.5 14,26 14,15" fill="#9b8cff"/>
+            </svg>
+            <span>IVAN.DEV</span>
+          </a>
+          <p class="footer-note">Прямая разработка сайтов, Three.js 3D-презентаций и Telegram Web App для локального бизнеса. Челябинск и вся РФ.</p>
+          <span class="footer-copy">© 2026 IVAN.DEV · Без шаблонов и абонентки.</span>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-micro">НАВИГАЦИЯ</span>
+          <a href="#hero">Главная</a>
+          <a href="#rack">CRT-стойка</a>
+          <a href="#projects">4 живых кейса</a>
+          <a href="#books">3D Книги</a>
+          <a href="#pass">Бэйдж 3D</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-micro">ЖИВЫЕ САЙТЫ</span>
+          <a href="https://quryr.github.io/mvgroup/" target="_blank" rel="noopener">MV Group × Школа ↗</a>
+          <a href="https://quryr.github.io/avtopodbor_vip74/" target="_blank" rel="noopener">Автоподбор VIP 74 ↗</a>
+          <a href="https://quryr.github.io/raspiv_parfum74/" target="_blank" rel="noopener">Raspiv Parfum 74 ↗</a>
+          <a href="https://quryr.github.io/shardecor/" target="_blank" rel="noopener">SharDecor Studio ↗</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-micro">СВЯЗЬ НАПРЯМУЮ</span>
+          <a href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">Telegram: @Tru5tNoBody ↗</a>
+          <a href="https://vk.ru/rkeago" target="_blank" rel="noopener">ВК: vk.ru/rkeago ↗</a>
+          <a href="#terminal">Терминал расчёта</a>
+          <a href="#pricing">Тарифы от 5 000 ₽</a>
+        </div>
+      </div>
+
+      <!-- Full-Bleed Three.js Engraved Wireframe Alpine Mountains + Wireframe Pine Trees -->
+      <div class="footer-engraved-terrain" id="mountains-host">
+        <canvas class="mountains-3d-canvas" id="mountains-3d-canvas" aria-label="3D гравированные горы и ели"></canvas>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Direct Live Website Viewer Modal (Obsidian Glass + PC / 390px Toggle) -->
+  <div class="live-modal" id="live-modal" role="dialog" aria-modal="true" aria-labelledby="live-modal-title" hidden>
+    <div class="live-modal__backdrop" id="live-modal-backdrop"></div>
+    <div class="live-modal__shell">
+      <div class="live-modal__bar">
+        <div class="live-modal__left">
+          <span class="live-chip">LIVE</span>
+          <strong id="live-modal-title">MV Group × Школа Плиточника</strong>
+        </div>
+
+        <div class="live-dev-switch" role="group" aria-label="Режим экрана">
+          <button class="live-dev-btn is-active" type="button" data-live-dev="desktop">ПК · 1440px</button>
+          <button class="live-dev-btn" type="button" data-live-dev="mobile">Телефон · 390px</button>
+        </div>
+
+        <div class="live-modal__right">
+          <a class="metal-btn" href="https://t.me/Tru5tNoBody" target="_blank" rel="noopener">Хочу похожий →</a>
+          <button class="metal-btn metal-btn--accent" id="live-modal-close" type="button">Закрыть ×</button>
+        </div>
+      </div>
+
+      <div class="live-modal__body" id="live-modal-body">
+        <div class="live-modal__frame" id="live-modal-frame">
+          <img class="live-modal__bg" id="live-modal-bg" src="./assets/screen_02_mv_3d.jpg" alt="">
+          <iframe id="live-modal-iframe" title="Интерактивный живой сайт" referrerpolicy="no-referrer"></iframe>
+          <div class="live-modal__badge" id="live-modal-badge">Загружаю живой сайт…</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
